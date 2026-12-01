@@ -114,34 +114,34 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .peda .side svg.deco{position:absolute;right:-70px;top:230px;width:300px;height:300px;opacity:.16}
 .peda .main{position:absolute;left:560px;right:0;top:0;bottom:0;padding:72px 80px 130px}
 .peda .foot{left:0}.peda .foot .sec{left:80px}.peda .foot .tiles{right:80px}
-.fac{display:flex;align-items:baseline;gap:14px;margin:26px 0 14px}
+.fac{display:flex;align-items:baseline;gap:14px;margin:18px 0 10px}
 .fac b{font-size:18px;letter-spacing:.14em;text-transform:uppercase;color:var(--navy)}
 .fac span{font-size:17px;color:var(--muted)}
 .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.ptile{background:#fff;border-radius:18px;padding:16px 18px 14px;text-align:left;border-top:6px solid var(--c,var(--ufid));display:flex;flex-direction:column;min-height:132px;transition:transform .25s var(--ease),box-shadow .25s}
+.ptile{background:#fff;border-radius:18px;padding:13px 16px 11px;text-align:left;border-top:6px solid var(--c,var(--ufid));display:flex;flex-direction:column;min-height:112px;transition:transform .25s var(--ease),box-shadow .25s}
 .ptile:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(36,88,141,.16)}
-.ptile b{font-size:19px;line-height:1.22;color:var(--navy)}
-.ptile span{font-size:15px;color:var(--muted);margin-top:6px;line-height:1.35}
+.ptile b{font-size:18px;line-height:1.22;color:var(--navy)}
+.ptile span{font-size:14.5px;color:var(--muted);margin-top:4px;line-height:1.35}
 .ptile em{font-style:normal;font-size:14px;font-weight:600;color:var(--ufid);margin-top:auto;padding-top:8px}
 .ptile.ad{background:rgba(255,255,255,.5);border-top-style:dashed;border-top-color:var(--muted)}
 .ptile.ad em{color:var(--muted)}
 .ciencias .ptile{--c:var(--cerulean)}
-.peda .note{font-size:15.5px;color:var(--muted);margin-top:16px}
+.peda .note{font-size:15px;color:var(--muted);margin-top:12px}
 
 /* ===========================================
    LÁMINAS 4–5 — ORIENTADORES
    =========================================== */
 .finder{display:grid;grid-template-columns:820px 1fr;gap:40px;margin-top:40px}
 .qbox{background:#fff;border-radius:28px;padding:10px 36px}
-.q{padding:22px 0}
+.q{padding:15px 0}
 .q+.q{border-top:1.5px solid var(--line)}
-.q h4{font-size:22px;color:var(--navy);font-weight:600;margin-bottom:12px}
+.q h4{font-size:21px;color:var(--navy);font-weight:600;margin-bottom:9px}
 .q h4 small{font-weight:400;color:var(--muted);font-size:17px;margin-left:8px}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
-.opt{border:2px solid var(--line);border-radius:999px;padding:9px 20px;font-size:19px;background:#fff;transition:.18s}
+.opt{border:2px solid var(--line);border-radius:999px;padding:7px 18px;font-size:18px;background:#fff;transition:.18s}
 .opt:hover{border-color:var(--sky)}
 .opt[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#fff}
-.clear{font-size:17px;font-weight:600;color:var(--blue);text-decoration:underline;margin:4px 0 18px}
+.clear{font-size:16px;font-weight:600;color:var(--blue);text-decoration:underline;margin:2px 0 14px}
 .results{display:flex;flex-direction:column;gap:18px}
 .res{display:grid;grid-template-columns:12px 1fr;background:#fff;border-radius:24px;overflow:hidden;min-height:186px;transition:opacity .35s,filter .35s,transform .35s var(--ease)}
 .res .bar{background:var(--c)}
@@ -154,7 +154,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .res ul{margin:12px 0 0 22px;font-size:19px;line-height:1.4}
 .res.off{opacity:.42;filter:saturate(.25)}
 .res.on{transform:translateX(-8px);box-shadow:0 18px 40px rgba(36,88,141,.16)}
-.pedsel{font:inherit;font-size:18px;padding:9px 18px;border-radius:999px;border:2px solid var(--sky);background:#fff;color:var(--ink);max-width:470px;cursor:pointer}
+.pedsel{font:inherit;font-size:17px;padding:7px 16px;border-radius:999px;border:2px solid var(--sky);background:#fff;color:var(--ink);max-width:470px;cursor:pointer}
 .empty{font-size:20px;color:var(--muted);border:2px dashed var(--line);border-radius:20px;padding:18px 24px}
 
 /* ===========================================
@@ -205,7 +205,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
    LÁMINA 8 — MATRIZ
    =========================================== */
 .matrix{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:26px;overflow:hidden;margin-top:36px}
-.matrix th,.matrix td{padding:14px 28px;text-align:left;font-size:20px;line-height:1.35;border-bottom:1.5px solid var(--line);vertical-align:top}
+.matrix th,.matrix td{padding:12px 26px;text-align:left;font-size:19px;line-height:1.35;border-bottom:1.5px solid var(--line);vertical-align:top}
 .matrix thead th{color:#fff;font-size:21px;padding:18px 26px}
 .matrix thead th:first-child{background:var(--navy)}
 .matrix tbody th{color:var(--navy);font-weight:600;width:290px}
@@ -489,7 +489,7 @@ $("#units").innerHTML = KEYS.map(k => `<div class="u" style="--c:${COLOR[k]}"><b
 $("#pedCount").textContent = PEDAGOGIAS.length;
 const FACS = [...new Set(PEDAGOGIAS.map(p => p.facultad))];
 $("#pedMain").innerHTML = `<div class="kicker reveal">Pedagogías de pregrado</div>
-  <h2 class="h2 reveal d1" style="font-size:56px">Elige una carrera <em>y revisa su tutoría</em></h2>` +
+  <h2 class="h2 reveal d1" style="font-size:52px">Elige una carrera <em>y revisa su tutoría</em></h2>` +
   FACS.map((f,fi) => {
     const list = PEDAGOGIAS.map((p,i) => ({...p, i})).filter(p => p.facultad===f);
     return `<div class="reveal d${fi+2}"><div class="fac"><b>Facultad de ${esc(f)}</b><span>${list.length} ${list.length===1?"carrera":"carreras"}</span></div>
@@ -497,7 +497,7 @@ $("#pedMain").innerHTML = `<div class="kicker reveal">Pedagogías de pregrado</d
         <b>${esc(p.nombre.replace(/^Pedagogía en /,""))}</b>
         <span>${esc(p.unidad || "Unidad por confirmar")}${p.unidad && !p.unidadVerificada ? " *" : ""}<br>${esc(p.duracion)}${p.codigo?` · Código ${esc(p.codigo)}`:""}</span>
         <em>${p.ingreso==="acceso-directo" ? "Acceso directo →" : "Ver tutoría →"}</em></button>`).join("")}</div></div>`;
-  }).join("") + `<p class="note reveal d5">* Unidad inferida del listado institucional, por confirmar. Fuente: pucv.cl/pucv/pregrado/carreras. La cobertura de la UFID por carrera debe validarla la propia unidad.</p>` +
+  }).join("") + `<p class="note reveal d5">* Unidad por confirmar. Fuente: pucv.cl/pucv/pregrado/carreras. La cobertura de la UFID por carrera debe validarla la unidad.</p>` +
   foot("Pedagogías PUCV");
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-ped]"); if (!t) return;

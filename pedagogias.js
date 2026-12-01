@@ -4,7 +4,8 @@
    - unidad: unidad académica que aparece en la ficha; unidadVerificada:false = no figura en la ficha
      y se infiere del listado de "Escuelas y Facultades" (confirmar antes de publicar).
    - ingreso: "regular" = admisión de primer año (público objetivo de UFID);
-              "acceso-directo" = programa de prosecución para profesionales (no es primer año).
+              "acceso-directo" = Prosecución de Estudios: se considera estudiante de primer año de pedagogía;
+                                 la carrera puede solicitar su incorporación al programa UFID (Recomendado).
    No se incluyen años de acreditación ni sede: la web no los entrega como texto verificable. */
 const PEDAGOGIAS = [
   // Facultad de Ciencias

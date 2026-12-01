@@ -285,7 +285,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <ul class="reveal d4">
         <li><b>Admisión regular</b>Primer año con logro ≤ 70 % en «Habilidades Siglo XXI» → UFID</li>
         <li><b>Admisión especial</b>Queda a cargo de la UAA</li>
-        <li><b>Prosecución</b>Acceso directo para titulados: no es primer año</li>
+        <li><b>Prosecución</b>Estudiante de primer año de pedagogía: la carrera puede solicitar su incorporación a la UFID</li>
       </ul>
     </aside>
     <div class="main" id="pedMain"></div>
@@ -408,7 +408,7 @@ function renderFinder(box){
   const any = Object.values(st).some(v => Array.isArray(v) ? v.length : v);
   const r = mode==="apoyo" ? evalApoyo(st) : evalTutor(st);
   const pd = mode==="apoyo" && st.carrera==="ped" && st.ped!=null ? PEDAGOGIAS[st.ped] : null;
-  if (pd && pd.ingreso==="acceso-directo") r.ufid = {lvl:-1, why:["La Prosecución es un programa de acceso directo para titulados: no corresponde al primer año que atiende la UFID."]};
+  if (pd && pd.ingreso==="acceso-directo") r.ufid = {lvl:2, why:["Estudiante de primer año de pedagogía.","La carrera puede solicitar su incorporación al programa."]};
   const label = {2:["Recomendado","b-yes"],1:["Posible","b-maybe"],0:["Sin datos","b-no"],"-1":["No corresponde","b-no"]};
   const order = any ? [...KEYS].sort((a,b) => r[b].lvl - r[a].lvl) : KEYS;
   $(".results", box).innerHTML = (any ? "" : `<p class="empty">${mode==="apoyo" ? "Marca las características del estudiante: el programa que corresponde se destacará aquí." : "Marca el perfil del estudiante que quieres recomendar: verás en qué programa encaja."}</p>`) +
@@ -430,7 +430,6 @@ document.querySelectorAll(".finder").forEach(box => {
     if (!e.target.matches(".pedsel")) return;
     const st = fstate[box.dataset.mode], v = e.target.value;
     if (v==="") delete st.ped; else st.ped = +v;
-    if (st.ped!=null && PEDAGOGIAS[st.ped].ingreso==="acceso-directo") { delete st.anio; delete st.ingreso; }
     renderFinder(box);
   });
   box.addEventListener("click", e => {
@@ -503,13 +502,13 @@ $("#pedMain").innerHTML = `<div class="kicker reveal">Pedagogías de pregrado</d
       <div class="pgrid ${f==="Ciencias"?"ciencias":""}">${list.map(p => `<button class="ptile ${p.ingreso==="acceso-directo"?"ad":""}" data-ped="${p.i}">
         <b>${esc(p.nombre.replace(/^Pedagogía en /,""))}</b>
         <span>${esc(p.unidad || "Unidad por confirmar")}${p.unidad && !p.unidadVerificada ? " *" : ""}<br>${esc(p.duracion)}${p.codigo?` · Código ${esc(p.codigo)}`:""}</span>
-        <em>${p.ingreso==="acceso-directo" ? "Acceso directo →" : "Ver tutoría →"}</em></button>`).join("")}</div></div>`;
+        <em>${p.ingreso==="acceso-directo" ? "A solicitud de la carrera →" : "Ver tutoría →"}</em></button>`).join("")}</div></div>`;
   }).join("") + `<p class="note reveal d5">* Unidad por confirmar. Fuente: pucv.cl/pucv/pregrado/carreras. La cobertura de la UFID por carrera debe validarla la unidad.</p>` +
   foot("Pedagogías PUCV");
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-ped]"); if (!t) return;
   const i = +t.dataset.ped, p = PEDAGOGIAS[i];
-  fstate.apoyo = p.ingreso==="acceso-directo" ? {carrera:"ped", ped:i} : {carrera:"ped", ped:i, anio:"1", ingreso:"reg"};
+  fstate.apoyo = p.ingreso==="acceso-directo" ? {carrera:"ped", ped:i, anio:"1"} : {carrera:"ped", ped:i, anio:"1", ingreso:"reg"};
   const box = document.querySelector('.finder[data-mode="apoyo"]'); renderFinder(box);
   deck.go(slideIndex('[data-title="Orientador: apoyo"]'));
 });

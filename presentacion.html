@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutoría de Pares PUCV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   TEMA — Paleta oficial Manual Logo 100 años PUCV
+   =========================================== */
+:root{
+  --navy:#24588d; --blue:#1d71b8; --cerulean:#008cba; --sky:#36a9e1; --ice:#a3d1e3;
+  --red:#e73a34; --coral:#ee7269; --purple:#9366a9; --yellow:#f4ce46; --teal:#30b6be;
+  --crudo:#ece5e0; --ink:#1f3550; --muted:#5b6f86; --line:rgba(36,88,141,.15);
+  --uaa:#1d71b8; --ufid:#30b6be; --inc:#9366a9;
+  --stage-bg:#d9d1cb; --slide-bg:var(--crudo);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* ===========================================
+   FIXED 16:9 STAGE — viewport-base.css (frontend-slides)
+   =========================================== */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg,#fff)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas,svg{max-width:100%;max-height:100%}
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible;background:#fff}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none}
+  .slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  .deck-controls{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.2s!important}}
+
+/* ===========================================
+   BASE TIPOGRÁFICA (medidas a 1920×1080)
+   =========================================== */
+body{font-family:'Poppins',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.slide{transition:opacity .45s var(--ease),visibility .45s}
+.pad{position:absolute;inset:0;padding:80px 96px 120px}
+.kicker{font-size:20px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--blue)}
+.h2{font-size:64px;line-height:1.05;font-weight:700;color:var(--navy);letter-spacing:-.015em;margin-top:10px}
+.h2 em{font-style:normal;color:var(--red)}
+.lede{font-size:26px;color:var(--muted);line-height:1.45;max-width:1100px;margin-top:16px}
+
+/* Pie de lámina: logo centrado (manual: logo único → centrado en header o footer) */
+.foot{position:absolute;left:0;right:0;bottom:0;height:100px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.foot img{height:58px}
+.foot .sec{position:absolute;left:96px;font-size:17px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.foot .tiles{position:absolute;right:96px;display:flex;gap:6px}
+.foot .tiles i{width:22px;height:22px;display:block}
+
+/* Animación de entrada escalonada */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.slide.visible .reveal{opacity:1;transform:none}
+.slide.visible .d1{transition-delay:.08s}.slide.visible .d2{transition-delay:.16s}.slide.visible .d3{transition-delay:.24s}
+.slide.visible .d4{transition-delay:.32s}.slide.visible .d5{transition-delay:.40s}.slide.visible .d6{transition-delay:.48s}
+
+/* ===========================================
+   LÁMINA 1 — PORTADA
+   =========================================== */
+.cover .grilla{position:absolute;top:0;right:0;width:700px;height:1080px;background:url(assets/grilla.png) center/cover no-repeat}
+.cover .left{position:absolute;left:0;top:0;width:1220px;height:1080px;padding:64px 110px 70px;display:flex;flex-direction:column}
+.cover .logo{width:460px;align-self:center}
+.cover h1{font-size:100px;line-height:1;font-weight:800;color:var(--navy);letter-spacing:-.03em;margin-top:22px}
+.cover h1 span{color:var(--red);display:block}
+.cover .sub{font-size:28px;color:var(--muted);line-height:1.45;margin-top:28px;max-width:860px}
+.cover .chips{display:flex;gap:14px;margin-top:auto}
+.cover .chip{padding:16px 24px;border-radius:16px;color:#fff;font-size:21px;font-weight:600;text-align:left;line-height:1.2;transition:transform .25s}
+.cover .chip small{display:block;font-size:14px;letter-spacing:.12em;text-transform:uppercase;opacity:.85;font-weight:500;margin-bottom:4px}
+.cover .chip:hover{transform:translateY(-4px)}
+.hint-keys{font-size:17px;color:var(--muted);margin-top:22px}
+.hint-keys kbd{font-family:inherit;border:1.5px solid var(--line);background:#fff;border-radius:6px;padding:1px 9px;font-size:15px}
+
+/* ===========================================
+   LÁMINA 2 — TRES PROGRAMAS
+   =========================================== */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px}
+.pcard{background:#fff;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;height:640px;text-align:left;transition:transform .3s var(--ease),box-shadow .3s}
+.pcard:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(36,88,141,.18)}
+.pcard .band{background:var(--c);color:#fff;padding:30px 34px;position:relative;overflow:hidden;height:190px}
+.pcard .band small{font-size:15px;letter-spacing:.14em;text-transform:uppercase;opacity:.9;font-weight:600}
+.pcard .band b{display:block;font-size:36px;line-height:1.1;margin-top:8px;max-width:400px}
+.pcard .band svg{position:absolute;right:-26px;bottom:-26px;width:170px;height:170px;opacity:.3}
+.pcard .who{padding:28px 34px 6px}
+.pcard .who small{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--c);font-weight:700}
+.pcard .who p{font-size:28px;line-height:1.25;font-weight:600;color:var(--navy);margin-top:6px}
+.pcard dl{padding:12px 34px 0;display:grid;gap:14px}
+.pcard dt{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.pcard dd{font-size:20px;line-height:1.35}
+.pcard .go{margin-top:auto;padding:0 34px 28px;font-size:19px;font-weight:600;color:var(--c)}
+.ok{color:#0f7a44;font-weight:600}.nok{color:var(--red);font-weight:600}
+
+/* ===========================================
+   LÁMINA 3 — PEDAGOGÍAS PUCV
+   =========================================== */
+.peda .side{position:absolute;left:0;top:0;bottom:0;width:560px;background:var(--ufid);color:#fff;padding:80px 60px;display:flex;flex-direction:column;overflow:hidden}
+.peda .side small{font-size:17px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;opacity:.92}
+.peda .side .big{font-size:150px;line-height:.9;font-weight:800;letter-spacing:-.04em;margin-top:24px}
+.peda .side h2{font-size:46px;line-height:1.08;font-weight:700;margin-top:8px}
+.peda .side p{font-size:22px;line-height:1.45;margin-top:22px}
+.peda .side ul{list-style:none;margin-top:auto;display:grid;gap:12px;position:relative;z-index:1}
+.peda .side li{font-size:18.5px;line-height:1.4;background:rgba(255,255,255,.16);border-radius:14px;padding:12px 16px}
+.peda .side li b{display:block;font-size:14px;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.peda .side svg.deco{position:absolute;right:-70px;top:230px;width:300px;height:300px;opacity:.16}
+.peda .main{position:absolute;left:560px;right:0;top:0;bottom:0;padding:72px 80px 130px}
+.peda .foot{left:0}.peda .foot .sec{left:80px}.peda .foot .tiles{right:80px}
+.fac{display:flex;align-items:baseline;gap:14px;margin:26px 0 14px}
+.fac b{font-size:18px;letter-spacing:.14em;text-transform:uppercase;color:var(--navy)}
+.fac span{font-size:17px;color:var(--muted)}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ptile{background:#fff;border-radius:18px;padding:16px 18px 14px;text-align:left;border-top:6px solid var(--c,var(--ufid));display:flex;flex-direction:column;min-height:132px;transition:transform .25s var(--ease),box-shadow .25s}
+.ptile:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(36,88,141,.16)}
+.ptile b{font-size:19px;line-height:1.22;color:var(--navy)}
+.ptile span{font-size:15px;color:var(--muted);margin-top:6px;line-height:1.35}
+.ptile em{font-style:normal;font-size:14px;font-weight:600;color:var(--ufid);margin-top:auto;padding-top:8px}
+.ptile.ad{background:rgba(255,255,255,.5);border-top-style:dashed;border-top-color:var(--muted)}
+.ptile.ad em{color:var(--muted)}
+.ciencias .ptile{--c:var(--cerulean)}
+.peda .note{font-size:15.5px;color:var(--muted);margin-top:16px}
+
+/* ===========================================
+   LÁMINAS 4–5 — ORIENTADORES
+   =========================================== */
+.finder{display:grid;grid-template-columns:820px 1fr;gap:40px;margin-top:40px}
+.qbox{background:#fff;border-radius:28px;padding:10px 36px}
+.q{padding:22px 0}
+.q+.q{border-top:1.5px solid var(--line)}
+.q h4{font-size:22px;color:var(--navy);font-weight:600;margin-bottom:12px}
+.q h4 small{font-weight:400;color:var(--muted);font-size:17px;margin-left:8px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.opt{border:2px solid var(--line);border-radius:999px;padding:9px 20px;font-size:19px;background:#fff;transition:.18s}
+.opt:hover{border-color:var(--sky)}
+.opt[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#fff}
+.clear{font-size:17px;font-weight:600;color:var(--blue);text-decoration:underline;margin:4px 0 18px}
+.results{display:flex;flex-direction:column;gap:18px}
+.res{display:grid;grid-template-columns:12px 1fr;background:#fff;border-radius:24px;overflow:hidden;min-height:186px;transition:opacity .35s,filter .35s,transform .35s var(--ease)}
+.res .bar{background:var(--c)}
+.res .body{padding:22px 28px}
+.res .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.res h4{font-size:26px;color:var(--navy);line-height:1.15}
+.res .unit{font-size:16px;color:var(--muted)}
+.badge{font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:999px;white-space:nowrap}
+.b-yes{background:var(--c);color:#fff}.b-maybe{background:#fff1c2;color:#7a5c00}.b-no{background:#eef1f5;color:var(--muted)}
+.res ul{margin:12px 0 0 22px;font-size:19px;line-height:1.4}
+.res.off{opacity:.42;filter:saturate(.25)}
+.res.on{transform:translateX(-8px);box-shadow:0 18px 40px rgba(36,88,141,.16)}
+.pedsel{font:inherit;font-size:18px;padding:9px 18px;border-radius:999px;border:2px solid var(--sky);background:#fff;color:var(--ink);max-width:470px;cursor:pointer}
+.empty{font-size:20px;color:var(--muted);border:2px dashed var(--line);border-radius:20px;padding:18px 24px}
+
+/* ===========================================
+   LÁMINAS 5–7 — PROGRAMA
+   =========================================== */
+.prog .side{position:absolute;left:0;top:0;bottom:0;width:600px;background:var(--c);color:#fff;padding:80px 64px;display:flex;flex-direction:column;overflow:hidden}
+.prog .side small{font-size:17px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;opacity:.9}
+.prog .side h2{font-size:62px;line-height:1.02;font-weight:800;letter-spacing:-.02em;margin-top:14px}
+.prog .side p.lead{font-size:27px;line-height:1.4;margin-top:24px;opacity:.96}
+.prog .side .who{margin-top:34px;padding-top:26px;border-top:2px solid rgba(255,255,255,.35);position:relative;z-index:1}
+.prog .side .who b{font-size:15px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:8px;opacity:.9}
+.prog .side .who p{font-size:23px;line-height:1.35;font-weight:600}
+.prog .side .rec{margin-top:auto;background:rgba(255,255,255,.16);border-radius:20px;padding:22px 24px;position:relative;z-index:1}
+.prog .side .rec b{font-size:15px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:6px}
+.prog .side .rec p{font-size:19px;line-height:1.45}
+.prog .side svg.big{position:absolute;right:-90px;top:330px;width:380px;height:380px;opacity:.16}
+.prog .main{position:absolute;left:600px;right:0;top:0;bottom:0;padding:72px 88px 134px;display:flex;flex-direction:column}
+.prog .foot{left:600px}
+.prog .foot .sec{left:88px}.prog .foot .tiles{right:88px}
+.sub-h{font-size:18px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--c)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:26px}
+.step{position:relative;padding-right:22px}
+.step .dot{width:80px;height:80px;border-radius:20px;background:var(--c);display:grid;place-items:center;position:relative;z-index:1}
+.step .dot svg{width:38px;height:38px}
+.step::before{content:"";position:absolute;top:39px;left:80px;right:0;height:4px;background:repeating-linear-gradient(90deg,var(--c) 0 10px,transparent 10px 18px);opacity:.45}
+.step:last-child::before{display:none}
+.step h5{font-size:24px;color:var(--navy);margin:18px 0 8px}
+.step p{font-size:19.5px;line-height:1.42;color:var(--muted)}
+.slide.visible .step{animation:rise .6s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.qtabs{display:flex;gap:10px;margin-top:38px;flex:none}
+.qtab{padding:13px 21px;border-radius:14px;font-size:19px;white-space:nowrap;font-weight:500;color:var(--muted);background:rgba(255,255,255,.6);transition:.2s}
+.qtab[aria-selected=true]{background:var(--navy);color:#fff}
+.qpanel{background:#fff;border-radius:24px;margin-top:16px;padding:30px 40px 56px;flex:1;min-height:0;position:relative}
+.qpanel>.fade{height:100%;display:flex;flex-direction:column;justify-content:center}
+.facts{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:20px 48px;height:100%;align-content:space-evenly}
+.facts li{display:grid;grid-template-columns:28px 1fr;gap:12px;font-size:23px;line-height:1.38}
+.facts.few li{font-size:25.5px}
+.facts li::before{content:"";width:16px;height:16px;margin-top:10px;border-radius:4px;background:var(--c)}
+.facts li:nth-child(3n+2)::before{border-radius:50%}
+.facts li:nth-child(3n)::before{transform:rotate(45deg)}
+.full{font-size:20.5px;line-height:1.55;color:var(--ink)}
+.toggle-full{position:absolute;right:30px;bottom:22px;font-size:16px;font-weight:600;color:var(--c)}
+.qpanel .fade{animation:fade .35s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ===========================================
+   LÁMINA 8 — MATRIZ
+   =========================================== */
+.matrix{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:26px;overflow:hidden;margin-top:36px}
+.matrix th,.matrix td{padding:14px 28px;text-align:left;font-size:20px;line-height:1.35;border-bottom:1.5px solid var(--line);vertical-align:top}
+.matrix thead th{color:#fff;font-size:21px;padding:18px 26px}
+.matrix thead th:first-child{background:var(--navy)}
+.matrix tbody th{color:var(--navy);font-weight:600;width:290px}
+.matrix tr:last-child>*{border-bottom:0}
+.matrix tbody tr:hover td{background:#faf8f6}
+
+/* ===========================================
+   LÁMINA 9 — CIERRE
+   =========================================== */
+.close .grilla{position:absolute;left:0;top:0;width:520px;height:1080px;background:url(assets/grilla.png) center/cover no-repeat;transform:scaleX(-1)}
+.close .inner{position:absolute;left:520px;right:0;top:0;bottom:0;padding:90px 120px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.close .logo{width:440px}
+.close h2{font-size:84px;line-height:1;font-weight:800;color:var(--navy);margin-top:70px;letter-spacing:-.02em}
+.close h2 span{color:var(--red)}
+.close .units{display:flex;gap:20px;margin-top:46px}
+.close .u{background:#fff;border-radius:20px;padding:20px 26px;border-top:8px solid var(--c);text-align:left;width:330px}
+.close .u b{display:block;font-size:22px;color:var(--navy)}
+.close .u span{font-size:17px;color:var(--muted)}
+.close .note{margin-top:auto;font-size:19px;color:var(--muted);max-width:1000px;line-height:1.5;background:rgba(255,255,255,.6);border-left:6px solid var(--yellow);border-radius:14px;padding:18px 24px;text-align:left}
+
+/* ===========================================
+   CONTROLES (fuera del stage)
+   =========================================== */
+.deck-controls{left:auto;right:22px;transform:none;display:flex;align-items:center;gap:6px;background:rgba(36,88,141,.92);color:#fff;border-radius:999px;padding:6px 8px;font-family:'Poppins',sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.18);transition:opacity .4s}
+.deck-controls button{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px;color:#fff}
+.deck-controls button:hover{background:rgba(255,255,255,.15)}
+.deck-controls button:disabled{opacity:.3;cursor:default}
+.dots{display:flex;gap:5px;padding:0 4px}
+.dots button{width:10px;height:10px;padding:0;border-radius:50%;background:rgba(255,255,255,.35)}
+.dots button[aria-current=true]{background:var(--yellow);width:26px;border-radius:6px}
+.count{font-size:13px;min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+.progress{position:fixed;left:0;top:0;height:4px;background:var(--red);z-index:1000;transition:width .5s var(--ease)}
+.deck-controls.idle{opacity:.25}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage" aria-live="polite">
+
+  <!-- === LÁMINA 1: PORTADA === -->
+  <section class="slide cover" data-title="Portada">
+    <div class="grilla reveal d2" aria-hidden="true"></div>
+    <div class="left">
+      <img class="logo reveal" src="assets/logo-100.png" alt="100 años Pontificia Universidad Católica de Valparaíso 1928–2028">
+      <div class="kicker reveal d1" style="margin-top:56px">Dirección de Pregrado · Guía para Unidades Académicas</div>
+      <h1 class="reveal d2">Programas de <span>Tutoría de Pares</span></h1>
+      <p class="sub reveal d3">Conoce las alternativas de acompañamiento entre estudiantes de nuestra universidad: a quién van dirigidas, cómo se incorporan los tutores y cómo se coordinan con tu carrera.</p>
+      <div class="chips reveal d4" id="coverChips"></div>
+      <p class="hint-keys reveal d5">Avanza con <kbd>→</kbd> <kbd>←</kbd>, la barra espaciadora o deslizando.</p>
+    </div>
+  </section>
+
+  <!-- === LÁMINA 2: TRES PROGRAMAS === -->
+  <section class="slide" data-title="Tres programas">
+    <div class="pad">
+      <div class="kicker reveal">Panorama</div>
+      <h2 class="h2 reveal d1">Tres programas, <em>tres focos distintos</em></h2>
+      <div class="three" id="three"></div>
+    </div>
+  </section>
+
+  <!-- === LÁMINA 3: PEDAGOGÍAS PUCV (se genera desde pedagogias.js) === -->
+  <section class="slide peda" data-title="Pedagogías PUCV">
+    <aside class="side">
+      <svg class="deco" viewBox="0 0 100 100" aria-hidden="true"><path d="M14 88 L50 12 L86 88 Z" fill="#fff"/></svg>
+      <small class="reveal">Formación Inicial Docente</small>
+      <div class="big reveal d1" id="pedCount"></div>
+      <h2 class="reveal d2">pedagogías en la PUCV</h2>
+      <p class="reveal d3">Su primer año es el foco del programa de tutorías de la UFID. Toca una carrera para ver qué tutoría corresponde a un estudiante nuevo.</p>
+      <ul class="reveal d4">
+        <li><b>Admisión regular</b>Primer año con logro ≤ 70 % en «Habilidades Siglo XXI» → UFID</li>
+        <li><b>Admisión especial</b>Queda a cargo de la UAA</li>
+        <li><b>Prosecución</b>Acceso directo para titulados: no es primer año</li>
+      </ul>
+    </aside>
+    <div class="main" id="pedMain"></div>
+  </section>
+
+  <!-- === LÁMINA 4: ORIENTADOR APOYO === -->
+  <section class="slide" data-title="Orientador: apoyo">
+    <div class="pad">
+      <div class="kicker reveal">Orientador · Estudiante tutorado</div>
+      <h2 class="h2 reveal d1">¿Qué programa <em>corresponde a mi estudiante?</em></h2>
+      <div class="finder reveal d2" data-mode="apoyo">
+        <div class="qbox"></div><div class="results"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === LÁMINA 4: ORIENTADOR TUTOR === -->
+  <section class="slide" data-title="Orientador: tutor">
+    <div class="pad">
+      <div class="kicker reveal">Orientador · Tutor/a par</div>
+      <h2 class="h2 reveal d1">¿En qué programa <em>puede ser tutor/a?</em></h2>
+      <div class="finder reveal d2" data-mode="tutor">
+        <div class="qbox"></div><div class="results"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === LÁMINAS 5–7: PROGRAMAS (se generan desde datos.js) === -->
+  <section class="slide prog" data-prog="uaa" data-title="Programa UAA"></section>
+  <section class="slide prog" data-prog="ufid" data-title="Programa UFID"></section>
+  <section class="slide prog" data-prog="inc" data-title="Programa PUCV Inclusiva"></section>
+
+  <!-- === LÁMINA 8: MATRIZ === -->
+  <section class="slide" data-title="Diferencias">
+    <div class="pad">
+      <div class="kicker reveal">Comparación</div>
+      <h2 class="h2 reveal d1">Las diferencias, <em>en un vistazo</em></h2>
+      <table class="matrix reveal d2" id="matrix"></table>
+    </div>
+  </section>
+
+  <!-- === LÁMINA 9: CIERRE === -->
+  <section class="slide close" data-title="Cierre">
+    <div class="grilla reveal" aria-hidden="true"></div>
+    <div class="inner">
+      <img class="logo reveal d1" src="assets/logo-100.png" alt="100 años PUCV">
+      <h2 class="reveal d2">Acompañar entre pares<br><span>fortalece la trayectoria</span></h2>
+      <div class="units reveal d3" id="units"></div>
+      <p class="note reveal d4"><b>Propuesta tentativa.</b> Este material es una referencia sujeta a cambios. Cualquier ajuste, sugerencia o modificación debe validarla la unidad o dirección responsable de cada programa.</p>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<nav class="deck-controls" id="controls" aria-label="Navegación de láminas">
+  <button id="prev" aria-label="Lámina anterior">‹</button>
+  <div class="dots" id="dots"></div>
+  <span class="count" id="count"></span>
+  <button id="next" aria-label="Lámina siguiente">›</button>
+</nav>
+
+<script src="datos.js"></script>
+<script src="pedagogias.js"></script>
+<script>
+/* ===========================================
+   UTILIDADES Y RECURSOS GRÁFICOS
+   =========================================== */
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const COLOR = {uaa:"var(--uaa)", ufid:"var(--ufid)", inc:"var(--inc)"};
+// Formas de la grilla Centenario: anillo (UAA), triángulo (UFID), cruz (Inclusiva)
+const SHAPE = {
+  uaa:'<circle cx="50" cy="50" r="38" fill="none" stroke="#fff" stroke-width="18"/><circle cx="50" cy="50" r="13" fill="#fff"/>',
+  ufid:'<path d="M14 88 L50 12 L86 88 Z" fill="#fff"/>',
+  inc:'<rect x="37" y="8" width="26" height="84" fill="#fff"/><rect x="8" y="37" width="84" height="26" fill="#fff"/>'
+};
+const shape = (k,cls="") => `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true">${SHAPE[k]}</svg>`;
+const ICONS = [
+  '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5M14 15.6c.6-.1 1.3-.1 2-.1 2.5 0 5 1.5 6 4.5"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'
+];
+const slideIndex = sel => [...document.querySelectorAll('.slide')].findIndex(s => s.matches(sel));
+const foot = (sec, logo=true) => `<div class="foot">${sec?`<span class="sec">${esc(sec)}</span>`:""}${logo?'<img src="assets/logo-100.png" alt="">':""}
+  <span class="tiles" aria-hidden="true"><i style="background:var(--yellow)"></i><i style="background:var(--red);border-radius:50%"></i><i style="background:var(--sky)"></i><i style="background:var(--purple);border-radius:0 50% 50% 0"></i></span></div>`;
+
+/* ===========================================
+   PORTADA Y PANORAMA
+   =========================================== */
+$("#coverChips").innerHTML = KEYS.map(k => `<button class="chip" style="background:${COLOR[k]}" data-go='[data-prog="${k}"]'><small>${esc(P[k].short)}</small>${esc(P[k].name.replace("Tutoría de Pares ",""))} →</button>`).join("");
+
+$("#three").innerHTML = KEYS.map((k,i) => {
+  const p = P[k], col = i+1;
+  return `<button class="pcard reveal d${i+2}" style="--c:${COLOR[k]}" data-go='[data-prog="${k}"]'>
+    <div class="band"><small>${esc(p.unit)}</small><b>${esc(p.name)}</b>${shape(k)}</div>
+    <div class="who"><small>¿Para quién?</small><p>${esc(MATRIX[0][col])}</p></div>
+    <dl><div><dt>Tutores</dt><dd>${esc(MATRIX[2][col])}</dd></div>
+        <div><dt>Formación</dt><dd>${esc(MATRIX[4][col])}</dd></div>
+        <div><dt>Certificación</dt><dd>${MATRIX[6][col]}</dd></div></dl>
+    <span class="go">Ver el programa →</span>
+  </button>`;
+}).join("");
+
+/* ===========================================
+   ORIENTADORES (lógica en datos.js: evalApoyo / evalTutor)
+   =========================================== */
+const fstate = {apoyo:{}, tutor:{}};
+function renderFinder(box){
+  const mode = box.dataset.mode, st = fstate[mode];
+  $(".qbox", box).innerHTML = FORMS[mode].map(q => `<div class="q"><h4>${esc(q.t)}${q.s?`<small>${esc(q.s)}</small>`:""}</h4>
+    <div class="chips">${q.opts.map(([v,l]) => {
+      const on = q.multi ? (st[q.id]||[]).includes(v) : st[q.id]===v;
+      return `<button class="opt" data-q="${q.id}" data-v="${v}" data-multi="${!!q.multi}" aria-pressed="${on}">${esc(l)}</button>`;
+    }).join("")}${mode==="apoyo" && q.id==="carrera" && st.carrera==="ped" ? pedSelect(st) : ""}</div></div>`).join("") + `<button class="clear">Limpiar selección</button>`;
+  const any = Object.values(st).some(v => Array.isArray(v) ? v.length : v);
+  const r = mode==="apoyo" ? evalApoyo(st) : evalTutor(st);
+  const pd = mode==="apoyo" && st.carrera==="ped" && st.ped!=null ? PEDAGOGIAS[st.ped] : null;
+  if (pd && pd.ingreso==="acceso-directo") r.ufid = {lvl:-1, why:["La Prosecución es un programa de acceso directo para titulados: no corresponde al primer año que atiende la UFID."]};
+  const label = {2:["Recomendado","b-yes"],1:["Posible","b-maybe"],0:["Sin datos","b-no"],"-1":["No corresponde","b-no"]};
+  const order = any ? [...KEYS].sort((a,b) => r[b].lvl - r[a].lvl) : KEYS;
+  $(".results", box).innerHTML = (any ? "" : `<p class="empty">${mode==="apoyo" ? "Marca las características del estudiante: el programa que corresponde se destacará aquí." : "Marca el perfil del estudiante que quieres recomendar: verás en qué programa encaja."}</p>`) +
+    order.map(k => {
+      const x = r[k], [lt,lc] = label[x.lvl];
+      const why = (x.why.length ? x.why : [P[k].lead]).slice(0,3);
+      return `<article class="res ${any&&x.lvl<=0?"off":""} ${x.lvl===2?"on":""}" style="--c:${COLOR[k]}"><div class="bar"></div><div class="body">
+        <div class="top"><div><h4>${esc(P[k].name)}</h4><div class="unit">${esc(P[k].unit)}${pd && k==="ufid" ? " · " + esc(pd.nombre) : ""}</div></div>${any?`<span class="badge ${lc}">${lt}</span>`:""}</div>
+        <ul>${why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div></article>`;
+    }).join("");
+}
+// Selector de pedagogía (aparece al marcar «Pedagogía» en el orientador de apoyo)
+function pedSelect(st){
+  return `<select class="pedsel" aria-label="¿Qué pedagogía?"><option value="">¿Cuál pedagogía? (opcional)</option>${PEDAGOGIAS.map((p,i)=>`<option value="${i}" ${String(st.ped)===String(i)?"selected":""}>${esc(p.nombre)}</option>`).join("")}</select>`;
+}
+document.querySelectorAll(".finder").forEach(box => {
+  renderFinder(box);
+  box.addEventListener("change", e => {
+    if (!e.target.matches(".pedsel")) return;
+    const st = fstate[box.dataset.mode], v = e.target.value;
+    if (v==="") delete st.ped; else st.ped = +v;
+    if (st.ped!=null && PEDAGOGIAS[st.ped].ingreso==="acceso-directo") { delete st.anio; delete st.ingreso; }
+    renderFinder(box);
+  });
+  box.addEventListener("click", e => {
+    const st = fstate[box.dataset.mode];
+    if (e.target.closest(".clear")){ fstate[box.dataset.mode] = {}; renderFinder(box); return; }
+    const c = e.target.closest(".opt"); if (!c) return;
+    const {q,v} = c.dataset;
+    if (q==="carrera") delete st.ped;
+    if (c.dataset.multi==="true"){ const a = st[q]||[]; st[q] = a.includes(v) ? a.filter(x=>x!==v) : [...a,v]; }
+    else st[q] = st[q]===v ? undefined : v;
+    renderFinder(box);
+  });
+});
+
+/* ===========================================
+   LÁMINAS DE PROGRAMA
+   =========================================== */
+const QSHORT = ["En qué consiste","Cómo se incorporan los tutores","Qué implica participar","Con quiénes se articula"];
+document.querySelectorAll(".slide.prog").forEach(sl => {
+  const k = sl.dataset.prog, p = P[k];
+  sl.style.setProperty("--c", COLOR[k]);
+  sl.innerHTML = `
+    <aside class="side">
+      ${shape(k,"big")}
+      <small class="reveal">${esc(p.unit)}</small>
+      <h2 class="reveal d1">${esc(p.name)}</h2>
+      <p class="lead reveal d2">${esc(p.lead)}</p>
+      <div class="who reveal d3"><b>¿Para quién?</b><p>${esc(MATRIX[0][KEYS.indexOf(k)+1])}</p></div>
+      <div class="rec reveal d4"><b>Reconocimiento</b><p>${esc(p.ficha["Reconocimientos y documentación"])}</p></div>
+    </aside>
+    <div class="main">
+      <div class="sub-h reveal">Cómo funciona</div>
+      <div class="steps">${p.steps.map(([h,t],i) => `<div class="step" style="animation-delay:${.15+i*.09}s"><div class="dot">${ICONS[i]}</div><h5>${i+1}. ${esc(h)}</h5><p>${esc(t)}</p></div>`).join("")}</div>
+      <div class="qtabs reveal d3" role="tablist">${QSHORT.map((q,i)=>`<button class="qtab" role="tab" data-i="${i}" aria-selected="${i===0}">${esc(q)}</button>`).join("")}</div>
+      <div class="qpanel reveal d4"></div>
+    </div>
+    ${foot(p.short).replace('class="foot"','class="foot"')}`;
+  let qi = 0, full = false;
+  const panel = $(".qpanel", sl);
+  const draw = () => {
+    const d = p.q[qi];
+    panel.innerHTML = `<div class="fade">${full ? `<p class="full">${esc(d.full)}</p>` : `<ul class="facts${d.facts.length<=4?" few":""}">${d.facts.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>`}</div>
+      <button class="toggle-full">${full ? "← Ver resumen" : "Ver texto oficial →"}</button>`;
+  };
+  draw();
+  sl.addEventListener("click", e => {
+    const t = e.target.closest(".qtab");
+    if (t){ qi = +t.dataset.i; full = false; sl.querySelectorAll(".qtab").forEach(b => b.setAttribute("aria-selected", b===t)); draw(); }
+    if (e.target.closest(".toggle-full")){ full = !full; draw(); }
+  });
+});
+
+/* ===========================================
+   MATRIZ Y CIERRE
+   =========================================== */
+$("#matrix").innerHTML = `<thead><tr><th></th>${KEYS.map(k=>`<th style="background:${COLOR[k]}">${esc(P[k].name)}</th>`).join("")}</tr></thead>
+  <tbody>${MATRIX.map(([h,...c]) => `<tr><th>${h}</th>${c.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</tbody>`;
+$("#units").innerHTML = KEYS.map(k => `<div class="u" style="--c:${COLOR[k]}"><b>${esc(P[k].short)}</b><span>${esc(P[k].unit)}</span></div>`).join("");
+
+/* ===========================================
+   LÁMINA PEDAGOGÍAS — tarjetas por facultad; al tocar una se abre el orientador
+   =========================================== */
+$("#pedCount").textContent = PEDAGOGIAS.length;
+const FACS = [...new Set(PEDAGOGIAS.map(p => p.facultad))];
+$("#pedMain").innerHTML = `<div class="kicker reveal">Pedagogías de pregrado</div>
+  <h2 class="h2 reveal d1" style="font-size:56px">Elige una carrera <em>y revisa su tutoría</em></h2>` +
+  FACS.map((f,fi) => {
+    const list = PEDAGOGIAS.map((p,i) => ({...p, i})).filter(p => p.facultad===f);
+    return `<div class="reveal d${fi+2}"><div class="fac"><b>Facultad de ${esc(f)}</b><span>${list.length} ${list.length===1?"carrera":"carreras"}</span></div>
+      <div class="pgrid ${f==="Ciencias"?"ciencias":""}">${list.map(p => `<button class="ptile ${p.ingreso==="acceso-directo"?"ad":""}" data-ped="${p.i}">
+        <b>${esc(p.nombre.replace(/^Pedagogía en /,""))}</b>
+        <span>${esc(p.unidad || "Unidad por confirmar")}${p.unidad && !p.unidadVerificada ? " *" : ""}<br>${esc(p.duracion)}${p.codigo?` · Código ${esc(p.codigo)}`:""}</span>
+        <em>${p.ingreso==="acceso-directo" ? "Acceso directo →" : "Ver tutoría →"}</em></button>`).join("")}</div></div>`;
+  }).join("") + `<p class="note reveal d5">* Unidad inferida del listado institucional, por confirmar. Fuente: pucv.cl/pucv/pregrado/carreras. La cobertura de la UFID por carrera debe validarla la propia unidad.</p>` +
+  foot("Pedagogías PUCV");
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-ped]"); if (!t) return;
+  const i = +t.dataset.ped, p = PEDAGOGIAS[i];
+  fstate.apoyo = p.ingreso==="acceso-directo" ? {carrera:"ped", ped:i} : {carrera:"ped", ped:i, anio:"1", ingreso:"reg"};
+  const box = document.querySelector('.finder[data-mode="apoyo"]'); renderFinder(box);
+  deck.go(slideIndex('[data-title="Orientador: apoyo"]'));
+});
+
+// Pies de lámina (logo centrado) en láminas sin pie propio
+document.querySelectorAll(".slide:not(.cover):not(.close):not(.prog):not(.peda)").forEach(sl => sl.insertAdjacentHTML("beforeend", foot("Programas de Tutoría de Pares")));
+
+/* ===========================================
+   CONTROLADOR DE LÁMINAS
+   Teclado (← → espacio, RePág/AvPág, Inicio/Fin), rueda, deslizamiento,
+   puntos de navegación y enlace directo (#3).
+   =========================================== */
+class SlidePresentation{
+  constructor(){
+    this.slides = [...document.querySelectorAll(".slide")];
+    this.stage = $("#deckStage");
+    this.i = 0;
+    $("#dots").innerHTML = this.slides.map((s,n)=>`<button aria-label="${n+1}. ${esc(s.dataset.title)}" title="${esc(s.dataset.title)}"></button>`).join("");
+    this.scale(); addEventListener("resize", () => this.scale());
+    this.bind();
+    const h = parseInt(location.hash.slice(1),10);
+    this.go(Number.isFinite(h) ? h-1 : 0);
+  }
+  scale(){
+    const f = Math.min(innerWidth/1920, innerHeight/1080);
+    this.stage.style.transform = `translate(${(innerWidth-1920*f)/2}px,${(innerHeight-1080*f)/2}px) scale(${f})`;
+  }
+  go(n){
+    this.i = Math.max(0, Math.min(n, this.slides.length-1));
+    this.slides.forEach((s,k) => { s.classList.toggle("active", k===this.i); s.classList.toggle("visible", k===this.i); s.setAttribute("aria-hidden", k!==this.i); });
+    [...$("#dots").children].forEach((d,k) => d.setAttribute("aria-current", k===this.i));
+    $("#count").textContent = `${this.i+1} / ${this.slides.length}`;
+    $("#prev").disabled = this.i===0; $("#next").disabled = this.i===this.slides.length-1;
+    $("#progress").style.width = `${(this.i+1)/this.slides.length*100}%`;
+    history.replaceState(null, "", `#${this.i+1}`);
+  }
+  bind(){
+    $("#prev").onclick = () => this.go(this.i-1);
+    $("#next").onclick = () => this.go(this.i+1);
+    $("#dots").onclick = e => { const b = e.target.closest("button"); if (b) this.go([...$("#dots").children].indexOf(b)); };
+    document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (g) this.go(slideIndex(g.dataset.go)); });
+    addEventListener("keydown", e => {
+      const map = {ArrowRight:1, ArrowDown:1, PageDown:1, " ":1, ArrowLeft:-1, ArrowUp:-1, PageUp:-1};
+      if (e.key==="Home") return this.go(0);
+      if (e.key==="End") return this.go(this.slides.length-1);
+      if (map[e.key]){ if (e.key===" " && e.target.tagName==="BUTTON") return; e.preventDefault(); this.go(this.i+map[e.key]); }
+    });
+    let lock = 0;
+    addEventListener("wheel", e => { const now = Date.now(); if (now-lock < 900 || Math.abs(e.deltaY)+Math.abs(e.deltaX) < 30) return; lock = now; this.go(this.i + ((e.deltaY||e.deltaX) > 0 ? 1 : -1)); }, {passive:true});
+    let x0 = null, y0 = null;
+    addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
+    addEventListener("touchend", e => { if (x0===null) return; const dx = e.changedTouches[0].clientX-x0, dy = e.changedTouches[0].clientY-y0; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) this.go(this.i + (dx < 0 ? 1 : -1)); x0 = null; });
+    // Atenuar controles cuando no hay actividad
+    let t; const wake = () => { $("#controls").classList.remove("idle"); clearTimeout(t); t = setTimeout(() => $("#controls").classList.add("idle"), 2500); };
+    ["mousemove","keydown","touchstart"].forEach(ev => addEventListener(ev, wake, {passive:true})); wake();
+  }
+}
+const deck = new SlidePresentation();
+</script>
+</body>
+</html>

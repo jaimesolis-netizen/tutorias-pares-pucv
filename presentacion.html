@@ -233,6 +233,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .deck-controls button{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px;color:#fff}
 .deck-controls button:hover{background:rgba(255,255,255,.15)}
 .deck-controls button:disabled{opacity:.3;cursor:default}
+.deck-controls .home{opacity:.8}
+.deck-controls .home:hover{opacity:1}
+.deck-controls .home[hidden]{display:none}
+.deck-controls .home[hidden]+.sep{display:none}
+.deck-controls .sep{width:1px;height:18px;background:rgba(255,255,255,.3);margin:0 2px}
 .dots{display:flex;gap:5px;padding:0 4px}
 .dots button{width:10px;height:10px;padding:0;border-radius:50%;background:rgba(255,255,255,.35)}
 .dots button[aria-current=true]{background:var(--yellow);width:26px;border-radius:6px}
@@ -337,6 +342,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 </div>
 
 <nav class="deck-controls" id="controls" aria-label="Navegación de láminas">
+  <button id="home" class="home" aria-label="Volver a la portada" title="Volver al inicio"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v11h13V9"/></svg></button>
+  <span class="sep" aria-hidden="true"></span>
   <button id="prev" aria-label="Lámina anterior">‹</button>
   <div class="dots" id="dots"></div>
   <span class="count" id="count"></span>
@@ -535,11 +542,13 @@ class SlidePresentation{
     this.slides.forEach((s,k) => { s.classList.toggle("active", k===this.i); s.classList.toggle("visible", k===this.i); s.setAttribute("aria-hidden", k!==this.i); });
     [...$("#dots").children].forEach((d,k) => d.setAttribute("aria-current", k===this.i));
     $("#count").textContent = `${this.i+1} / ${this.slides.length}`;
+    $("#home").hidden = this.i===0;
     $("#prev").disabled = this.i===0; $("#next").disabled = this.i===this.slides.length-1;
     $("#progress").style.width = `${(this.i+1)/this.slides.length*100}%`;
     history.replaceState(null, "", `#${this.i+1}`);
   }
   bind(){
+    $("#home").onclick = () => this.go(0);
     $("#prev").onclick = () => this.go(this.i-1);
     $("#next").onclick = () => this.go(this.i+1);
     $("#dots").onclick = e => { const b = e.target.closest("button"); if (b) this.go([...$("#dots").children].indexOf(b)); };

@@ -85,9 +85,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
    LÁMINA 2 — TRES PROGRAMAS
    =========================================== */
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px}
-.pcard{background:#fff;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;height:640px;text-align:left;transition:transform .3s var(--ease),box-shadow .3s}
+.pcard{background:#fff;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;height:690px;text-align:left;transition:transform .3s var(--ease),box-shadow .3s}
 .pcard:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(36,88,141,.18)}
-.pcard .band{background:var(--c);color:#fff;padding:30px 34px;position:relative;overflow:hidden;height:190px}
+.pcard .band{background:var(--c);color:#fff;padding:30px 34px;position:relative;overflow:hidden;height:190px;flex:none}
 .pcard .band small{font-size:15px;letter-spacing:.14em;text-transform:uppercase;opacity:.9;font-weight:600}
 .pcard .band b{display:block;font-size:36px;line-height:1.1;margin-top:8px;max-width:400px}
 .pcard .band svg{position:absolute;right:-26px;bottom:-26px;width:170px;height:170px;opacity:.3}
@@ -284,7 +284,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <p class="reveal d3">Su primer año es el foco del programa de tutorías de la UFID. Toca una carrera para ver qué tutoría corresponde a un estudiante nuevo.</p>
       <ul class="reveal d4">
         <li><b>Admisión regular</b>Primer año con logro ≤ 70 % en «Habilidades Siglo XXI» → UFID</li>
-        <li><b>Admisión especial</b>Queda a cargo de la UAA</li>
+        <li><b>UAA</b>Sin distinción por carrera: pregrado con IRA descendido y programa PACE</li>
         <li><b>Prosecución</b>Estudiante de primer año de pedagogía: la carrera puede solicitar su incorporación a la UFID</li>
       </ul>
     </aside>
@@ -389,7 +389,7 @@ $("#three").innerHTML = KEYS.map((k,i) => {
     <div class="who"><small>¿Para quién?</small><p>${esc(MATRIX[0][col])}</p></div>
     <dl><div><dt>Tutores</dt><dd>${esc(MATRIX[2][col])}</dd></div>
         <div><dt>Formación</dt><dd>${esc(MATRIX[4][col])}</dd></div>
-        <div><dt>Certificación</dt><dd>${MATRIX[6][col]}</dd></div></dl>
+        <div><dt>Tipo de reconocimiento</dt><dd>${MATRIX[6][col]}</dd></div></dl>
     <span class="go">Ver el programa →</span>
   </button>`;
 }).join("");
@@ -457,7 +457,7 @@ document.querySelectorAll(".slide.prog").forEach(sl => {
       <small class="reveal">${esc(p.unit)}</small>
       <h2 class="reveal d1">${esc(p.name)}</h2>
       <p class="lead reveal d2">${esc(p.lead)}</p>
-      <div class="who reveal d3"><b>¿Para quién?</b><p>${esc(MATRIX[0][KEYS.indexOf(k)+1])}</p></div>
+      <div class="who reveal d3"><b>¿Para quién?</b><p>${esc(p.quien || MATRIX[0][KEYS.indexOf(k)+1])}</p></div>
       <div class="rec reveal d4"><b>Reconocimiento</b><p>${esc(p.ficha["Reconocimientos y documentación"])}</p></div>
     </aside>
     <div class="main">

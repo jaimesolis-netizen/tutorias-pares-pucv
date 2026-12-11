@@ -85,9 +85,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
    LÁMINA 2 — TRES PROGRAMAS
    =========================================== */
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px}
-.pcard{background:#fff;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;height:640px;text-align:left;transition:transform .3s var(--ease),box-shadow .3s}
+.pcard{background:#fff;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;height:690px;text-align:left;transition:transform .3s var(--ease),box-shadow .3s}
 .pcard:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(36,88,141,.18)}
-.pcard .band{background:var(--c);color:#fff;padding:30px 34px;position:relative;overflow:hidden;height:190px}
+.pcard .band{background:var(--c);color:#fff;padding:30px 34px;position:relative;overflow:hidden;height:190px;flex:none}
 .pcard .band small{font-size:15px;letter-spacing:.14em;text-transform:uppercase;opacity:.9;font-weight:600}
 .pcard .band b{display:block;font-size:36px;line-height:1.1;margin-top:8px;max-width:400px}
 .pcard .band svg{position:absolute;right:-26px;bottom:-26px;width:170px;height:170px;opacity:.3}
@@ -284,7 +284,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <p class="reveal d3">Su primer año es el foco del programa de tutorías de la UFID. Toca una carrera para ver qué tutoría corresponde a un estudiante nuevo.</p>
       <ul class="reveal d4">
         <li><b>Admisión regular</b>Primer año con logro ≤ 70 % en «Habilidades Siglo XXI» → UFID</li>
-        <li><b>Admisión especial</b>Queda a cargo de la UAA</li>
+        <li><b>UAA</b>Sin distinción por carrera: pregrado con IRA descendido y programa PACE</li>
         <li><b>Prosecución</b>Estudiante de primer año de pedagogía: la carrera puede solicitar su incorporación a la UFID</li>
       </ul>
     </aside>
@@ -360,29 +360,30 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 const P = {
   uaa:{
     short:"UAA", name:"Tutoría de Pares UAA", unit:"Unidad de Apoyo al Aprendizaje", color:"var(--uaa)",
-    lead:"Fortalece aprendizajes y la permanencia estudiantil durante los primeros tres años.",
+    lead:"Fortalece aprendizajes y estudio autónomo mediante técnicas de estudio.",
+    quien:"Estudiantes de pregrado que cursan alguno de los tres primeros años de su carrera y que buscan fortalecer sus aprendizajes mediante el desarrollo de estrategias de estudio para mejorar su desempeño académico, acompañados de estudiantes de cursos superiores.",
     deco:'<circle cx="50" cy="50" r="40" fill="none" stroke="#fff" stroke-width="16"/><circle cx="50" cy="50" r="14" fill="#fff"/>',
     steps:[
-      ["Convocatoria","La UAA convoca a estudiantes de cursos superiores por correo, canales institucionales y unidades académicas."],
-      ["Selección","Rendimiento, conducta (sin procesos abiertos en CAHVDA/Prosecretaría), dominio disciplinar, compromiso y disponibilidad."],
-      ["Formación","Inducción y Escuela de Tutores en aula virtual."],
+      ["Convocatoria","Estudiantes de pregrado de 2.º semestre en adelante, por correo, canales institucionales y unidades académicas."],
+      ["Selección","Rendimiento, conducta (sin procesos abiertos en CAHVDA / Prosecretaría), dominio disciplinar, compromiso y disponibilidad."],
+      ["Formación","Capacitación y Escuela de Tutores en aula virtual."],
       ["Sesiones","Planificación semestral de sesiones, registro de asistencia y actividades."],
       ["Seguimiento","Reportes, informes ejecutivos y Power BI: aprobación, progresión y retención."]
     ],
     q:[
-      {facts:["Fortalecer aprendizajes, rendimiento, progresión y permanencia.","Foco en los primeros tres años de formación.","Prioriza estudiantes con riesgo académico, reprobación e incluye estudiantes PACE.","Promueve comprensión de contenidos, autonomía y estrategias de aprendizaje."],
-       full:"Fortalecer los aprendizajes, mejorar el rendimiento académico y favorecer la progresión académica y permanencia estudiantil, especialmente durante los primeros tres años de formación. Acompañamiento académico entre estudiantes, desarrollado por tutores de cursos superiores con buen desempeño académico. Promueve la comprensión de contenidos, la autonomía y el desarrollo de estrategias de aprendizaje. Priorizan a estudiantes con necesidades de acompañamiento académico, considerando antecedentes de rendimiento, reprobación e indicadores de riesgo académico, incluyendo estudiantes PACE."},
-      {facts:["Convoca la UAA por correo, canales institucionales y unidades académicas.","Criterios: rendimiento, conducta, dominio disciplinar, responsabilidad, comunicación y disponibilidad.","Ser ayudante suma, pero no es requisito ni implica tutorar la misma asignatura."],
-       full:"La UAA coordina la convocatoria y selección de estudiantes de cursos superiores, mediante correo electrónico, canales institucionales y articulación con unidades académicas. Se considera rendimiento académico, comportamiento dentro de la PUCV (que no cuenten con procesos abiertos en CAHVDA y Prosecretaría y/o hayan cumplido las sanciones correspondientes), dominio disciplinar, responsabilidad, compromiso, habilidades comunicacionales y disponibilidad horaria. La experiencia como ayudante constituye un antecedente favorable, resguardando posibles conflictos de interés."},
-      {facts:["Inducción y Escuela de Tutores.","Planificar sesiones, promover estrategias, registrar asistencia y actividades.","Organización semestral; participación efectiva = asistencia ≥ 30 %.","Constancias de participación y reconocimiento a tutores destacados."],
-       full:"Los estudiantes seleccionados participan en instancias de inducción y formación, incluyendo la Escuela de Tutores. Sus responsabilidades comprenden planificar y desarrollar sesiones de acompañamiento, promover estrategias de aprendizaje, registrar asistencia y actividades, y mantener comunicación con la UAA. Las sesiones se organizan semestralmente. Se considera participación efectiva una asistencia igual o superior al 30% de las sesiones programadas, con evaluaciones de medio término y fin de semestre."},
+      {facts:["Fortalecer aprendizajes, rendimiento, progresión y permanencia.","Para estudiantes de pregrado de los tres primeros años de su carrera.","Foco en estudiantes con IRA descendido y del programa PACE.","Promueve comprensión de contenidos, autonomía y estrategias de aprendizaje."],
+       full:"Estudiantes de pregrado que cursan alguno de los tres primeros años de su carrera y que buscan fortalecer sus aprendizajes mediante el desarrollo de estrategias de estudio para mejorar su desempeño académico, acompañados de estudiantes de cursos superiores. Busca fortalecer los aprendizajes, mejorar el rendimiento académico y favorecer la progresión académica y permanencia estudiantil, especialmente durante los primeros tres años de formación. Acompañamiento académico entre estudiantes, desarrollado por tutores de cursos superiores con buen desempeño académico. Promueve la comprensión de contenidos, la autonomía y el desarrollo de estrategias de aprendizaje. El foco está en estudiantes de pregrado con IRA descendido y del programa PACE."},
+      {facts:["Convocatoria a estudiantes de pregrado de 2.º semestre en adelante.","Convoca la UAA por correo, canales institucionales y unidades académicas.","Criterios: rendimiento, conducta, dominio disciplinar, responsabilidad, comunicación y disponibilidad.","Ser ayudante suma, pero no es requisito ni implica tutorar la misma asignatura."],
+       full:"La UAA coordina la convocatoria y selección de tutores/as, dirigida a estudiantes de pregrado de 2.º semestre en adelante, mediante correo electrónico, canales institucionales y articulación con unidades académicas. Se considera rendimiento académico, comportamiento dentro de la PUCV (que no cuenten con procesos abiertos en CAHVDA y Prosecretaría y/o hayan cumplido las sanciones correspondientes), dominio disciplinar, responsabilidad, compromiso, habilidades comunicacionales y disponibilidad horaria. La experiencia como ayudante constituye un antecedente favorable, resguardando posibles conflictos de interés."},
+      {facts:["Capacitación y Escuela de Tutores.","Planificar sesiones, promover estrategias, registrar asistencia y actividades.","Organización semestral; participación efectiva = asistencia ≥ 30 %.","Constancias de participación y reconocimiento a tutores destacados."],
+       full:"Los estudiantes seleccionados participan en una capacitación y en la Escuela de Tutores. Sus responsabilidades comprenden planificar y desarrollar sesiones de acompañamiento, promover estrategias de aprendizaje, registrar asistencia y actividades, y mantener comunicación con la UAA. Las sesiones se organizan semestralmente. Se considera participación efectiva una asistencia igual o superior al 30% de las sesiones programadas, con evaluaciones de medio término y fin de semestre."},
       {facts:["Unidades académicas, jefaturas de carrera, profesionales, tutores, PACE y otras unidades de apoyo.","Comparte cobertura, asistencia, asignaturas y resultados vía reportes y Power BI.","Compara con estudiantes que no participan, cuando hay datos."],
        full:"La UAA coordina con unidades académicas, jefaturas de carrera, profesionales académicos, tutores pares, PACE y otras unidades institucionales vinculadas al apoyo estudiantil. Se comparte información sobre cobertura, participación, asistencia, asignaturas acompañadas y resultados académicos, mediante reportes de seguimiento, informes ejecutivos y herramientas institucionales de visualización, como Power BI. El seguimiento considera indicadores de aprobación de asignaturas, participación efectiva, progresión académica y retención estudiantil."}
     ],
     ficha:{
-      "Propósito y características":"Fortalecer los aprendizajes, mejorar el rendimiento académico y favorecer la progresión académica y permanencia estudiantil, especialmente durante los primeros tres años de formación. Tutores de cursos superiores con buen desempeño promueven la comprensión de contenidos, la autonomía y estrategias de aprendizaje. Se prioriza a estudiantes con riesgo académico, incluyendo estudiantes PACE.",
-      "Convocatoria y selección":"La UAA convoca mediante correo, canales institucionales y unidades académicas. Considera rendimiento, comportamiento, dominio disciplinar, responsabilidad, compromiso, habilidades comunicacionales y disponibilidad horaria. Ser ayudante es un antecedente favorable.",
-      "Formación y participación":"Inducción y Escuela de Tutores. Los tutores planifican y desarrollan sesiones semestrales, registran asistencia y mantienen comunicación con la UAA. Participación efectiva: asistencia ≥ 30 % de las sesiones.",
+      "Propósito y características":"Estudiantes de pregrado que cursan alguno de los tres primeros años de su carrera y que buscan fortalecer sus aprendizajes mediante el desarrollo de estrategias de estudio para mejorar su desempeño académico, acompañados de estudiantes de cursos superiores. Busca fortalecer los aprendizajes, mejorar el rendimiento académico y favorecer la progresión académica y permanencia estudiantil, especialmente durante los primeros tres años de formación. Tutores de cursos superiores con buen desempeño promueven la comprensión de contenidos, la autonomía y estrategias de aprendizaje. El foco está en estudiantes con IRA descendido y del programa PACE.",
+      "Convocatoria y selección":"La UAA convoca a estudiantes de pregrado de 2.º semestre en adelante mediante correo, canales institucionales y unidades académicas. Considera rendimiento, comportamiento, dominio disciplinar, responsabilidad, compromiso, habilidades comunicacionales y disponibilidad horaria. Ser ayudante es un antecedente favorable.",
+      "Formación y participación":"Capacitación y Escuela de Tutores. Los tutores planifican y desarrollan sesiones semestrales, registran asistencia y mantienen comunicación con la UAA. Participación efectiva: asistencia ≥ 30 % de las sesiones.",
       "Reconocimientos y documentación":"Registros de selección, participación, asistencia y actividades. Escuela de Tutores en aula virtual. Constancias de participación según requisitos institucionales y reconocimiento a tutores destacados en ceremonia institucional.",
       "Articulación y comunicación":"Coordinación con unidades académicas, jefaturas de carrera, PACE y otras unidades. Reportes de seguimiento, informes ejecutivos y Power BI con indicadores de aprobación, progresión y retención."
     }
@@ -401,8 +402,8 @@ const P = {
     q:[
       {facts:["Espacios de apoyo para estudiantes de primer año de pedagogía.","Genera vínculos entre pares y apoyo en asignaturas de primer año.","Tutores de curso superior elegidos por las jefaturas de carrera.","Acompaña la inserción y adaptación a la vida universitaria."],
        full:"Generar espacios de apoyo al aprendizaje para las y los estudiantes de primer año de las carreras de pedagogía, permitiéndoles generar vínculos entre pares y obtener apoyo en las asignaturas de primer año. El acompañamiento y el reforzamiento académico son realizados por estudiantes de curso superior de buen desempeño académico (elegidos/as por las jefaturas de carrera), quienes entregan herramientas para acompañar el proceso de inserción y adaptación a la vida universitaria durante el primer año."},
-      {facts:["Tutorados: logro ≤ 70 % en «Habilidades para el Siglo XXI».","UFID atiende admisión regular; la admisión especial la atiende la UAA.","Las carreras pueden solicitar incorporar a un estudiante.","Tutores: propuestos por cada jefatura de carrera."],
-       full:"La UFID convoca al programa de tutorías a estudiantes que poseen un nivel de logro igual o menor al 70% en la prueba de diagnóstico «Habilidades para el Siglo XXI». La unidad atiende a estudiantes que ingresan por admisión regular, mientras que la admisión especial queda a cargo de la UAA. En caso de requerir, las carreras de pedagogía pueden solicitar la incorporación de un estudiante al programa."},
+      {facts:["Tutorados: logro ≤ 70 % en «Habilidades para el Siglo XXI».","UFID atiende a estudiantes de admisión regular.","Las carreras pueden solicitar incorporar a un estudiante.","Tutores: propuestos por cada jefatura de carrera."],
+       full:"La UFID convoca al programa de tutorías a estudiantes que poseen un nivel de logro igual o menor al 70% en la prueba de diagnóstico «Habilidades para el Siglo XXI». La unidad atiende a estudiantes que ingresan por admisión regular. En caso de requerir, las carreras de pedagogía pueden solicitar la incorporación de un estudiante al programa."},
       {facts:["Mínimo 1 sesión semanal (4 al mes).","Espacio y horario definidos por tutor/a y grupo.","Sin certificación actualmente.","Desde 2027: constancias de participación a quienes completen el programa."],
        full:"Las sesiones comprenden un mínimo de una por semana (cuatro sesiones al mes). El espacio y el horario es definido por el/la tutor/a y su grupo de tutorados/as, conforme a la disponibilidad horaria de cada participante. El programa no cuenta con certificación para tutores/as ni tutorados/as, pero desde 2027 se entregarán constancias de participación a quienes completen el programa."},
       {facts:["Jefaturas de carrera: proponen tutores con buen rendimiento, compromiso y liderazgo.","Reuniones mensuales con jefaturas y coordinaciones de práctica.","Reporte al final de cada semestre.","Tutores y tutorados contactados por correo."],
@@ -453,10 +454,10 @@ const FORMS = {
     {id:"carrera", t:"Carrera del estudiante", opts:[["ped","Pedagogía"],["otra","Otra carrera"]]},
     {id:"anio", t:"Año que cursa", opts:[["1","Primer año"],["23","2.º o 3.º año"],["4","4.º año o más"]]},
     {id:"ingreso", t:"Vía de ingreso", opts:[["reg","Admisión regular"],["esp","Admisión especial"],["pace","PACE"]]},
-    {id:"sit", t:"Situación del estudiante", multi:true, s:"Puedes marcar más de una.", opts:[["diag","Logro ≤ 70 % en «Habilidades Siglo XXI»"],["riesgo","Bajo rendimiento o riesgo académico"],["reprob","Reprobación reiterada de una asignatura"],["disc","Condición y/o discapacidad"]]}
+    {id:"sit", t:"Situación del estudiante", multi:true, s:"Puedes marcar más de una.", opts:[["diag","Logro ≤ 70 % en «Habilidades Siglo XXI»"],["riesgo","IRA descendido o riesgo académico"],["reprob","Reprobación reiterada de una asignatura"],["disc","Condición y/o discapacidad"]]}
   ],
   tutor:[
-    {id:"sem", t:"Avance del estudiante", opts:[["lt4","Menos de 4.º semestre"],["ge4","4.º semestre o más"]]},
+    {id:"sem", t:"Avance del estudiante", opts:[["s1","1.er semestre"],["s23","2.º o 3.er semestre"],["ge4","4.º semestre o más"]]},
     {id:"nota", t:"Nota en la asignatura a tutorar", opts:[["lt5","Menor a 5,0"],["ge5","5,0 o más"]]},
     {id:"carr", t:"Carrera del estudiante", opts:[["ped","Pedagogía"],["otra","Otra carrera"]]},
     {id:"perfil", t:"Perfil", multi:true, s:"Marca lo que aplica.", opts:[["rend","Buen rendimiento académico"],["com","Comunicación asertiva / liderazgo"],["proc","Sin procesos disciplinarios abiertos"],["mot","Dispuesto/a a escribir carta de motivación"],["ayu","Ha sido ayudante"]]}
@@ -470,7 +471,7 @@ function evalApoyo(s){
   // UFID
   if (s.carrera==="otra") block("ufid","Solo atiende carreras de pedagogía.");
   else if (s.anio && s.anio!=="1") block("ufid","Está orientado a estudiantes de primer año.");
-  else if (s.ingreso && s.ingreso!=="reg") block("ufid","La admisión especial la atiende la UAA; UFID atiende admisión regular.");
+  else if (s.ingreso && s.ingreso!=="reg") block("ufid","UFID atiende a estudiantes de admisión regular.");
   else {
     if (s.carrera==="ped" && s.anio==="1") add("ufid",1,"Estudiante de primer año de pedagogía.");
     if (has("diag")) add("ufid",2,"Logro ≤ 70 % en el diagnóstico: criterio de convocatoria UFID.");
@@ -479,10 +480,9 @@ function evalApoyo(s){
   // UAA
   if (s.anio==="4") add("uaa",1,"El foco está en los primeros tres años, pero puede evaluarse según necesidad.");
   if (s.anio==="1"||s.anio==="23") add("uaa",1,"Cursa los primeros tres años de formación.");
-  if (has("riesgo")) add("uaa",2,"Prioriza estudiantes con bajo rendimiento o riesgo académico.");
+  if (has("riesgo")) add("uaa",2,"Foco en estudiantes de pregrado con IRA descendido.");
   if (has("reprob")) add("uaa",2,"Considera antecedentes de reprobación.");
-  if (s.ingreso==="pace") add("uaa",2,"Incluye a estudiantes PACE.");
-  if (s.ingreso==="esp" && s.carrera==="ped" && s.anio==="1") add("uaa",2,"En pedagogía, la admisión especial queda a cargo de la UAA.");
+  if (s.ingreso==="pace") add("uaa",2,"Foco en estudiantes del programa PACE.");
   // Inclusiva
   if (has("disc")) {
     add("inc",1,"Dirigido a estudiantes con alguna condición y/o discapacidad.");
@@ -498,7 +498,7 @@ function evalTutor(s){
   const add = (k,l,w) => { r[k].lvl = Math.max(r[k].lvl,l); r[k].why.push(w); };
   const block = (k,w) => { r[k].lvl = -1; r[k].why = [w]; };
   // Inclusiva: requisitos explícitos
-  if (s.sem==="lt4") block("inc","Exige haber cursado al menos 4.º semestre.");
+  if (s.sem==="s1"||s.sem==="s23") block("inc","Exige haber cursado al menos 4.º semestre.");
   else if (s.nota==="lt5") block("inc","Exige aprobar la asignatura con promedio ≥ 5,0.");
   else {
     if (s.sem==="ge4") add("inc",1,"Cumple el mínimo de 4.º semestre.");
@@ -508,7 +508,8 @@ function evalTutor(s){
     if (s.sem==="ge4" && s.nota==="ge5" && has("com") && has("mot")) add("inc",2,"Cumple todos los criterios declarados por PUCV Inclusiva.");
   }
   // UFID
-  if (s.carr==="otra") block("ufid","Los tutores UFID son estudiantes de pedagogía propuestos por su jefatura.");
+  if (s.sem==="s1") block("ufid","Los tutores UFID son estudiantes de curso superior.");
+  else if (s.carr==="otra") block("ufid","Los tutores UFID son estudiantes de pedagogía propuestos por su jefatura.");
   else {
     if (s.carr==="ped") add("ufid",1,"Estudiante de pedagogía de curso superior.");
     if (has("rend")) add("ufid",1,"Buen rendimiento y avance académico.");
@@ -516,6 +517,8 @@ function evalTutor(s){
     if (s.carr==="ped" && has("rend") && has("com")) add("ufid",2,"Perfil alineado: la jefatura de carrera puede proponerlo/a a la UFID.");
   }
   // UAA
+  if (s.sem==="s1") { block("uaa","La convocatoria es para estudiantes de 2.º semestre en adelante."); return r; }
+  if (s.sem) add("uaa",1,"Cursa 2.º semestre o más: puede postular a la convocatoria UAA.");
   if (has("rend")) add("uaa",1,"Rendimiento académico: criterio de selección.");
   if (has("com")) add("uaa",1,"Habilidades comunicacionales.");
   if (has("ayu")) add("uaa",1,"Ser ayudante es un antecedente favorable (no obligatorio).");
@@ -526,13 +529,13 @@ function evalTutor(s){
 }
 
 const MATRIX = [
-  ["Población objetivo","Estudiantes de los primeros 3 años con riesgo académico; incluye PACE y admisión especial de pedagogía","Primer año de pedagogía, admisión regular","Estudiantes con alguna condición y/o discapacidad"],
-  ["Cómo se detecta","Rendimiento, reprobación e indicadores de riesgo","Prueba «Habilidades Siglo XXI» (≤ 70 %) o solicitud de la carrera","Asignatura con dificultades significativas o reprobada reiteradamente"],
-  ["Quién propone tutores","Convocatoria abierta de la UAA","Jefaturas de carrera","Unidad académica recomienda; postulación con carta de motivación"],
-  ["Requisito mínimo explícito","Buen desempeño y sin procesos disciplinarios abiertos","Curso superior con buen rendimiento","4.º semestre y nota ≥ 5,0 en la asignatura"],
-  ["Formación de tutores","Inducción + Escuela de Tutores","Reunión de inducción","2 capacitaciones/año con entidades externas"],
+  ["Población objetivo","Estudiantes de pregrado de los 3 primeros años, con foco en IRA descendido y programa PACE","Primer año de pedagogía, admisión regular","Estudiantes con alguna condición y/o discapacidad"],
+  ["Cómo se detecta","IRA descendido, reprobación y participación en PACE","Prueba «Habilidades Siglo XXI» (≤ 70 %) o solicitud de la carrera","Asignatura con dificultades significativas o reprobada reiteradamente"],
+  ["Quién propone tutores","Convocatoria abierta de la UAA a estudiantes de pregrado","Jefaturas de carrera","Unidad académica recomienda; postulación con carta de motivación"],
+  ["Requisito mínimo explícito","2.º semestre en adelante, buen desempeño y sin procesos disciplinarios abiertos","Curso superior con buen rendimiento","4.º semestre y nota ≥ 5,0 en la asignatura"],
+  ["Formación de tutores","Capacitación + Escuela de Tutores","Reunión de inducción","2 capacitaciones/año con entidades externas"],
   ["Frecuencia","Semestral; participación efectiva ≥ 30 %","Mínimo 1 sesión semanal","Según asignación; registro sesión a sesión"],
-  ["Certificación",'<span class="ok">Constancia</span> + reconocimiento a destacados','<span class="nok">No</span> · constancias desde 2027','<span class="ok">Sí</span> · documento SAEX en ceremonia anual'],
+  ["Tipo de reconocimiento",'<span class="ok">Constancia</span> de participación + reconocimiento a destacados','<span class="nok">Sin reconocimiento</span> · constancia desde 2027','<span class="ok">Certificación</span> · documento SAEX en ceremonia anual'],
   ["Reporte a carreras","Reportes, informes ejecutivos y Power BI","Reuniones mensuales + reporte semestral","Informe semestral"]
 ];
 
@@ -604,7 +607,7 @@ $("#three").innerHTML = KEYS.map((k,i) => {
     <div class="who"><small>¿Para quién?</small><p>${esc(MATRIX[0][col])}</p></div>
     <dl><div><dt>Tutores</dt><dd>${esc(MATRIX[2][col])}</dd></div>
         <div><dt>Formación</dt><dd>${esc(MATRIX[4][col])}</dd></div>
-        <div><dt>Certificación</dt><dd>${MATRIX[6][col]}</dd></div></dl>
+        <div><dt>Tipo de reconocimiento</dt><dd>${MATRIX[6][col]}</dd></div></dl>
     <span class="go">Ver el programa →</span>
   </button>`;
 }).join("");
@@ -672,7 +675,7 @@ document.querySelectorAll(".slide.prog").forEach(sl => {
       <small class="reveal">${esc(p.unit)}</small>
       <h2 class="reveal d1">${esc(p.name)}</h2>
       <p class="lead reveal d2">${esc(p.lead)}</p>
-      <div class="who reveal d3"><b>¿Para quién?</b><p>${esc(MATRIX[0][KEYS.indexOf(k)+1])}</p></div>
+      <div class="who reveal d3"><b>¿Para quién?</b><p>${esc(p.quien || MATRIX[0][KEYS.indexOf(k)+1])}</p></div>
       <div class="rec reveal d4"><b>Reconocimiento</b><p>${esc(p.ficha["Reconocimientos y documentación"])}</p></div>
     </aside>
     <div class="main">
